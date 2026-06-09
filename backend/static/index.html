@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airline Disruption Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Hub Disruption Management</p>
+          <h1>Reconnect disrupted inbound passengers before they miss their onward flight.</h1>
+          <p class="lede">
+            This operations cockpit simulates a hub-airport disruption, identifies misconnection risk,
+            recommends best same-day recovery options, and explains the tradeoffs behind each decision.
+          </p>
+        </div>
+        <aside class="hero-metrics" id="heroMetrics"></aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel summary-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Situation</p>
+              <h2>Disruption snapshot</h2>
+            </div>
+          </div>
+          <div id="summaryCards" class="card-grid"></div>
+          <div class="route-block">
+            <h3>Most affected flow pairs</h3>
+            <div id="routeList" class="route-list"></div>
+          </div>
+        </section>
+
+        <section class="panel pax-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Passengers</p>
+              <h2>Inbound to outbound recovery queue</h2>
+            </div>
+          </div>
+          <div id="passengerList" class="passenger-list"></div>
+        </section>
+
+        <section class="panel detail-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Recovery</p>
+              <h2>Passenger detail</h2>
+            </div>
+          </div>
+          <div id="detailPane" class="detail-pane">
+            <p>Select a passenger from the queue to inspect the recommended recovery path.</p>
+          </div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Copilot</p>
+              <h2>Operations Q&A</h2>
+            </div>
+            <span id="chatMode" class="pill">Mode: heuristic</span>
+          </div>
+          <div id="chatMessages" class="chat-messages">
+            <div class="message assistant">
+              Ask which passengers are most at risk, where baggage continuity is exposed, whether partner airlines should be used, or how cabin class and medical needs affect recovery.
+            </div>
+          </div>
+          <div class="chip-row">
+            <button class="chip" data-question="Which passengers are most at risk?">Most at risk</button>
+            <button class="chip" data-question="Where is baggage continuity at risk?">Baggage</button>
+            <button class="chip" data-question="Which recoveries use partner airlines?">Partner airlines</button>
+            <button class="chip" data-question="Which business-class passengers face cabin issues?">Cabin class</button>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Ask an operational question about the hub disruption" />
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
